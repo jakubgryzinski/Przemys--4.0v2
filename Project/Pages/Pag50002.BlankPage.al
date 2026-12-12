@@ -1,40 +1,33 @@
-page 50010 "Seminar List"
+page 50002 "Blank Page"
 {
-    PageType = Card;
+    Caption = 'Blank Page', Comment = 'pl-PL=Pusta strona';
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Documents;
     SourceTable = Customer;
 
     layout
     {
         area(Content)
         {
-            field(Name; Name)
+            field(Name; Rec.Name)
             {
                 ApplicationArea = All;
-
             }
-
-
-        }
-    }
-
-    actions
-    {
-        area(Processing)
-        {
-            action(ActionName)
+            field("Print Statements"; Rec."Print Statements")
             {
                 ApplicationArea = All;
-
-                trigger OnAction()
-                begin
-
-                end;
+            }
+            repeater(Customers)
+            {
+                field(CustomerName; Rec.Name)
+                {
+                    ApplicationArea = All;
+                }
+                field(Address; Rec.Address)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
-
-    var
-        myInt: Integer;
 }
