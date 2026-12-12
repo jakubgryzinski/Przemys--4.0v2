@@ -1,61 +1,43 @@
 table 50000 Vehicle
 {
+    Caption = 'Vehicle', Comment = 'pl-PL=Pojazd';
+    DataClassification = CustomerContent;
 
     fields
     {
         field(10; Model; Code[20])
         {
-            DataClassification = ToBeClassified;
-
+            Caption = 'Model', Comment = 'pl-PL=Model';
         }
-
         field(20; VIN; Code[20])
         {
-            DataClassification = ToBeClassified;
-
+            Caption = 'VIN', Comment = 'pl-PL=VIN';
         }
-
-        field(30; Description; Code[30])
+        field(30; Description; Text[50])
         {
-            DataClassification = ToBeClassified;
-
+            Caption = 'Description', Comment = 'pl-PL=Opis';
+        }
+        field(40; Transmission; Option)
+        {
+            Caption = 'Transmission', Comment = 'pl-PL=Rodzaj skrzyni biegów';
+            OptionMembers = Automatic,"4-Speed","5-Speed";
+            OptionCaption = 'Automatic,4-Speed,5-Speed', Comment = 'pl-PL=Automatyczna,4-biegowa,5-biegowa';
+        }
+        field(50; "List Price"; Decimal)
+        {
+            Caption = 'List Price', Comment = 'pl-PL=Cena';
+        }
+        field(60; "Date of Manufacturing"; Date)
+        {
+            Caption = 'Date of Manufacturing', Comment = 'pl-PL=Data produkcji';
         }
     }
 
     keys
     {
-        key(Key1; MyField)
+        key(PK; Model, VIN)
         {
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-        // Add changes to field groups here
-    }
-
-    var
-        myInt: Integer;
-
-    trigger OnInsert()
-    begin
-
-    end;
-
-    trigger OnModify()
-    begin
-
-    end;
-
-    trigger OnDelete()
-    begin
-
-    end;
-
-    trigger OnRename()
-    begin
-
-    end;
-
 }
